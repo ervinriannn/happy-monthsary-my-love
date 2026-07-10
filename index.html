@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Monthsary</title>
+<style>
+  :root{
+    --blush-deep:#c2185b;
+    --blush:#e75480;
+    --blush-soft:#f8a5c2;
+    --petal-pale:#ffd6e8;
+    --cream:#fff5f8;
+    --night:#3a1220;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    width:100%;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 50% 20%, #4a1626 0%, #2a0d18 55%, #190810 100%);
+    font-family:'Segoe UI', system-ui, sans-serif;
+  }
+
+  /* ---------- Floating carnations ---------- */
+  .carnation-field{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  .carnation{
+    position:absolute;
+    bottom:-15%;
+    animation-name:drift-up;
+    animation-timing-function:ease-in-out;
+    animation-iteration-count:infinite;
+    opacity:0.85;
+    filter:drop-shadow(0 0 10px rgba(231,84,128,0.55));
+  }
+
+  .carnation svg{
+    width:100%;
+    height:100%;
+    display:block;
+  }
+
+  @keyframes drift-up{
+    0%{
+      transform:translateY(0) translateX(0) rotate(var(--r0,0deg));
+      opacity:0;
+    }
+    8%{ opacity:0.9; }
+    50%{
+      transform:translateY(-55vh) translateX(var(--sway,20px)) rotate(var(--r1,15deg));
+    }
+    92%{ opacity:0.85; }
+    100%{
+      transform:translateY(-115vh) translateX(calc(var(--sway,20px) * -1)) rotate(var(--r0,0deg));
+      opacity:0;
+    }
+  }
+
+  /* ---------- Content ---------- */
+  .stage{
+    position:relative;
+    z-index:5;
+    height:100%;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem;
+  }
+
+  .frame{
+    padding:3rem 3.5rem;
+    border-radius:28px;
+    background:rgba(58,18,32,0.35);
+    border:1px solid rgba(255,182,208,0.25);
+    backdrop-filter:blur(6px);
+    box-shadow:0 0 60px rgba(231,84,128,0.15) inset, 0 0 40px rgba(0,0,0,0.3);
+  }
+
+  .type-wrap{
+    display:inline-block;
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:4px solid var(--blush-soft);
+    animation:
+      typing 2.6s steps(20, end) 0.6s 1 normal both,
+      blink-caret 0.75s step-end infinite,
+      glow-pulse 2.4s ease-in-out infinite;
+  }
+
+  .type-wrap.line2{
+    animation:
+      typing2 1.8s steps(15, end) 3.3s 1 normal both,
+      blink-caret 0.75s step-end infinite,
+      glow-pulse 2.4s ease-in-out infinite;
+    animation-delay:3.3s, 3.3s, 3.3s;
+    width:0;
+  }
+
+  h1{
+    margin:0;
+    font-family:'Brush Script MT','Segoe Script', cursive;
+    font-weight:400;
+    font-size:clamp(2.2rem, 6vw, 4rem);
+    color:#fff0f5;
+    letter-spacing:1px;
+    line-height:1.3;
+  }
+
+  .sub{
+    margin-top:1.1rem;
+    font-size:clamp(0.95rem, 2vw, 1.15rem);
+    color:var(--blush-soft);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    opacity:0;
+    animation:fade-in 1.5s ease-out 5.4s forwards;
+  }
+
+  .heart{
+    margin-top:1.4rem;
+    font-size:1.6rem;
+    opacity:0;
+    animation:fade-in 1.5s ease-out 5.9s forwards, heartbeat 1.4s ease-in-out 7.4s infinite;
+    color:var(--blush);
+  }
+
+  @keyframes typing{
+    from{ width:0; }
+    to{ width:20ch; }
+  }
+  @keyframes typing2{
+    from{ width:0; }
+    to{ width:15ch; }
+  }
+  @keyframes blink-caret{
+    0%,100%{ border-color:transparent; }
+    50%{ border-color:var(--blush-soft); }
+  }
+  @keyframes glow-pulse{
+    0%,100%{
+      text-shadow:
+        0 0 8px rgba(255,182,208,0.6),
+        0 0 18px rgba(231,84,128,0.55),
+        0 0 32px rgba(194,24,91,0.4);
+    }
+    50%{
+      text-shadow:
+        0 0 16px rgba(255,214,232,0.9),
+        0 0 34px rgba(231,84,128,0.8),
+        0 0 55px rgba(194,24,91,0.6);
+    }
+  }
+  @keyframes fade-in{
+    to{ opacity:1; }
+  }
+  @keyframes heartbeat{
+    0%,100%{ transform:scale(1); }
+    25%{ transform:scale(1.25); }
+    40%{ transform:scale(1); }
+    55%{ transform:scale(1.2); }
+    70%{ transform:scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .carnation{ animation:none; opacity:0.5; }
+    .type-wrap, .type-wrap.line2{ animation:none; width:auto; border-right:none; }
+    .sub, .heart{ animation:none; opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="carnation-field" id="field"></div>
+
+  <div class="stage">
+    <div class="frame">
+      <h1>
+        <span class="type-wrap">Happy Monthsary</span><br>
+        <span class="type-wrap line2">Babi</span>
+      </h1>
+      <div class="sub">I love you my Ysabelle</div>
+      <div class="heart">&#10084;</div>
+    </div>
+  </div>
+
+<script>
+// A single carnation flower drawn in SVG: layered petal clusters + green calyx.
+function carnationSVG(){
+  return `
+  <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(50,70)">
+      <path d="M0,45 C-2,25 -2,10 0,0" stroke="#5b8a56" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M0,30 C-10,25 -14,15 -10,10" stroke="#5b8a56" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g>
+        ${Array.from({length:14}).map((_,i)=>{
+          const angle = (360/14)*i;
+          return `<g transform="rotate(${angle})">
+            <path d="M0,-3 C6,-14 4,-26 0,-32 C-4,-26 -6,-14 0,-3 Z"
+              fill="${i%2===0?'#f472a6':'#f8a5c2'}" opacity="0.95"/>
+          </g>`;
+        }).join('')}
+      </g>
+      <g>
+        ${Array.from({length:10}).map((_,i)=>{
+          const angle = (360/10)*i + 18;
+          return `<g transform="rotate(${angle})">
+            <path d="M0,-2 C4,-9 3,-16 0,-20 C-3,-16 -4,-9 0,-2 Z"
+              fill="#fbcadd" opacity="0.9"/>
+          </g>`;
+        }).join('')}
+      </g>
+      <circle r="4" fill="#fde3ee"/>
+    </g>
+  </svg>`;
+}
+
+const field = document.getElementById('field');
+const count = 11;
+
+for(let i=0;i<count;i++){
+  const el = document.createElement('div');
+  el.className = 'carnation';
+  el.innerHTML = carnationSVG();
+
+  const size = 40 + Math.random()*55;
+  const left = Math.random()*100;
+  const duration = 14 + Math.random()*10;
+  const delay = Math.random()*-24;
+  const sway = (Math.random()*60 - 30) + 'px';
+  const r0 = (Math.random()*20 - 10) + 'deg';
+  const r1 = (Math.random()*30 - 15) + 'deg';
+
+  el.style.width = size + 'px';
+  el.style.height = (size*1.2) + 'px';
+  el.style.left = left + '%';
+  el.style.animationDuration = duration + 's';
+  el.style.animationDelay = delay + 's';
+  el.style.setProperty('--sway', sway);
+  el.style.setProperty('--r0', r0);
+  el.style.setProperty('--r1', r1);
+
+  field.appendChild(el);
+}
+</script>
+
+</body>
+</html>
